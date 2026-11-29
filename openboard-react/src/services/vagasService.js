@@ -1,26 +1,35 @@
-//Busca todas as vagas disponíveis no arquivo JSON servido pelo Vite
+// Busca as vagas do arquivo JSON e também as vagas cadastradas pelo usuário.
+const CHAVE_VAGAS = "vagas-cadastradas";
+
 export async function buscarVagas() {
   const resposta = await fetch("/api/vagas.json");
 
-  //Garante que a requisição respondeu com sucesso antes de ler o JSON
   if (!resposta.ok) {
     throw new Error("Não foi possível carregar as vagas.");
   }
 
-  const dados = await resposta.json();
-  return dados;
+  const vagasArquivo = await resposta.json();
+  const vagasSalvas = JSON.parse(localStorage.getItem(CHAVE_VAGAS) || "[]");
+
+  return [...vagasSalvas, ...vagasArquivo];
 }
 
-//Busca uma única vaga pelo id informado na rota
+// Busca uma vaga pelo ID, incluindo as vagas cadastradas no navegador.
 export async function buscarVaga(id) {
   const vagas = await buscarVagas();
-
-  //Compara usando Number para evitar problema de id em string vs número
-  const vagaEncontrada = vagas.find((item) => Number(item.id) === Number(id));
+  const vagaEncontrada = vagas.find((vaga) => Number(vaga.id) === Number(id));
 
   if (!vagaEncontrada) {
     throw new Error("Vaga não encontrada.");
   }
 
   return vagaEncontrada;
+}
+
+// Salva uma nova vaga no navegador para que ela continue existindo após atualizar.
+export function salvarVaga(vaga) {
+  const vagasSalvas = JSON.parse(localStorage.getItem(CHAVE_VAGAS) || "[]");
+  const novaVaga = { ...vaga, id: vaga.id || Date.now(), publicada: "Agora" };
+  localStorage.setItem(CHAVE_VAGAS, JSON.stringify([novaVaga, ...vagasSalvas]));
+  return novaVaga;
 }
