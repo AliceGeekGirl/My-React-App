@@ -1,18 +1,19 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router"; // useParams lê o :id da URL; Link navega sem recarregar
-import { buscarVaga } from "../services/vagasService"; // Reaproveita a busca de uma vaga por id
+import { Link, useParams } from "react-router"; //useParams lê o :id da URL; Link navega sem recarregar
+import { buscarVaga } from "../services/vagasService"; //Reaproveita a busca de uma vaga por id
 
-// Tela de detalhes de uma vaga específica (rota "/vagas/:id")
+//Tela de detalhes de uma vaga específica (rota "/vagas/:id")
 function VagaPage() {
-  // Pega o parâmetro dinânimico :id da URL atual
+  
+  //Pega o parâmetro dinânimico :id da URL atual
   const { id } = useParams();
 
-  // Estados para os dados da vaga, carregamento e erro/não encontrada
+  //Estados para os dados da vaga, carregamento e erro/não encontrada
   const [vaga, setVaga] = useState(null);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
 
-  // Busca a vaga sempre que o :id na URL mudar
+  //Busca a vaga sempre que o :id na URL mudar
   useEffect(() => {
     async function carregarDetalhe() {
       try {
@@ -22,7 +23,7 @@ function VagaPage() {
         const dados = await buscarVaga(id);
         setVaga(dados);
       } catch {
-        // Exibido por exemplo ao acessar /vagas/999 ou um id inexistente
+        //Exibido por exemplo ao acessar /vagas/999 ou um id inexistente
         setErro("Vaga não encontrada.");
       } finally {
         setCarregando(false);
