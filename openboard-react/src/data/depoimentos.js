@@ -1,10 +1,10 @@
-// Lista de depoimentos para a seção da página inicial
+//Lista de depoimentos para a seção da página inicial
 const depoimentos = [
   {
-    id: 1, // Identificador único deste depoimento
-    texto: "Consegui minha primeira vaga remota em poucas semanas usando o OpenBoard.", // Fala da pessoa
-    nome: "Marina Silva ", // Nome de quem deu o depoimento
-    cargo: "- Desenvolvedora Front-end Júnior" // Cargo ou função da pessoa
+    id: 1, //Identificador único deste depoimento
+    texto: "Consegui minha primeira vaga remota em poucas semanas usando o OpenBoard.", //Fala da pessoa
+    nome: "Marina Silva ", //Nome de quem deu o depoimento
+    cargo: "- Desenvolvedora Front-end Júnior" //Cargo ou função da pessoa
   },
   {
     id: 2,
