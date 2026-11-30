@@ -18,8 +18,8 @@ GitHub: BeatrizSartorPerego
 - [x] RF1 Home do OpenBoard
 - [x] RF2 Vagas vindas da API
 - [x] RF3 Newsletter
-- [ ] RF4 Filtros e título da aba
-- [ ] RF5 Busca por cargo
+- [x] RF4 Filtros e título da aba
+- [x] RF5 Busca por cargo
 - [x] RF6 Detalhe da vaga e navegação
-- [ ] RF7 Cadastro de vaga
-- [ ] RF8 Vaga cadastrada fica salva
+- [x] RF7 Cadastro de vaga
+- [x] RF8 Vaga cadastrada fica salva
